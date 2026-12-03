@@ -1,0 +1,94 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Fairy Fountain Garden 🌷</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Quicksand:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{--ink:#74665d;--rose:#bd91a0;--cream:#fffaf0;--sage:#aabd91;--gold:#d9ad50}
+*{box-sizing:border-box}body{margin:0;font-family:Quicksand,system-ui,sans-serif;color:var(--ink)}
+.garden{min-height:100vh;position:relative;overflow:hidden;padding:28px 16px 45px;background:linear-gradient(#e8efd9 0%,#f8efd9 58%,#b7c99a 100%)}
+.garden:before,.garden:after{content:"";position:absolute;pointer-events:none;border-radius:50%;filter:blur(12px)}
+.garden:before{width:330px;height:300px;left:-130px;top:0;background:radial-gradient(ellipse,#526e4d 0 30%,transparent 70%)}
+.garden:after{width:340px;height:310px;right:-130px;top:0;background:radial-gradient(ellipse,#55764e 0 30%,transparent 70%)}
+.sunlight{position:absolute;top:-100px;left:38%;width:220px;height:560px;background:#fff7c8;opacity:.42;filter:blur(55px);transform:rotate(25deg);animation:sun 9s ease-in-out infinite alternate}
+@keyframes sun{to{transform:translateX(70px) rotate(32deg);opacity:.25}}
+.wrap{position:relative;z-index:1;max-width:1040px;margin:auto}
+header{text-align:center;margin:0 0 20px}header .mark{font-size:34px}h1{margin:2px 0;color:#927568;font-size:clamp(27px,5vw,43px);font-weight:800;text-shadow:0 2px #fff}header p{margin:4px;color:#958478;font-size:13px}
+.date{display:inline-block;margin-top:12px;padding:8px 16px;border-radius:30px;background:#ffffffc9;font-size:12px;font-weight:700}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-bottom:16px}
+.stat,.panel{background:#fffdf0e8;border:1px solid #fff;border-radius:20px;box-shadow:0 7px 22px #69704a18;backdrop-filter:blur(7px)}
+.stat{text-align:center;padding:12px 5px}.stat .emoji{font-size:22px}.stat strong{display:block;font-size:24px;color:#ad8962}.stat span{font-size:10px;font-weight:700;color:#97877a}
+.layout{display:grid;grid-template-columns:.85fr 1.15fr;gap:16px;align-items:stretch}
+.panel{padding:19px}.panel h2{margin:0;color:#987968;font-size:18px}.hint{font-size:11px;color:#a49485;margin:5px 0 14px}
+.entry{display:flex;gap:7px}.entry input{flex:1;min-width:0;border:1px solid #eadbca;background:#fffefa;border-radius:11px;padding:11px;font:inherit;font-size:12px;outline:none}.entry button{border:0;border-radius:11px;background:#c9ad94;color:white;font-size:22px;width:44px}
+.tasks{display:grid;gap:8px;margin-top:13px}.task{display:flex;align-items:center;gap:9px;padding:10px;background:#fffaf2;border:1px solid #f0e5d8;border-radius:12px}.task input{accent-color:#aabd91;width:17px;height:17px}.task span{flex:1;font-size:12px;font-weight:700;overflow-wrap:anywhere}.task.done span{text-decoration:line-through;color:#b5a89d}.task button{border:0;background:none;color:#c59a91;font-size:18px}.empty{text-align:center;padding:20px 4px;color:#ad9d8e;font-size:12px}
+.progress{margin-top:17px}.progressline{display:flex;justify-content:space-between;font-size:11px;font-weight:700}.track{height:9px;margin-top:7px;border-radius:20px;background:#eee7dc;overflow:hidden}.bar{height:100%;width:0;background:linear-gradient(90deg,#d6b49d,#aabd91);transition:width .35s}
+.fountain-panel{text-align:center}.fountain-scene{position:relative;isolation:isolate;min-height:420px;margin-top:10px;border-radius:17px;overflow:hidden;background:radial-gradient(ellipse at 50% 45%,#fff9e9 0%,#f0eedb 62%,#d5e1c2 100%)}
+.fountain-scene:before{content:"";position:absolute;inset:auto 0 0;height:105px;background:linear-gradient(#c1c99d,#93a97b);z-index:-1}
+.shrub{position:absolute;bottom:52px;width:135px;height:160px;border-radius:50%;background:radial-gradient(ellipse,#79956a,#526f4f 72%,transparent 74%);opacity:.65}
+.shrub.left{left:-65px}.shrub.right{right:-65px}
+.fountain-img{position:absolute;z-index:2;left:50%;bottom:-4px;transform:translateX(-50%);width:min(100%,560px);height:100%;object-fit:contain;object-position:center bottom;mix-blend-mode:multiply;filter:drop-shadow(0 8px 7px #6d79532c)}
+.coin-total{position:absolute;z-index:5;top:12px;left:0;right:0;color:#fff;text-shadow:0 2px 5px #5c806d}.coin-total strong{display:block;font-size:31px}.coin-total span{font-size:10px;letter-spacing:2px;font-weight:800}
+.float-coins{position:absolute;z-index:4;inset:0;pointer-events:none}.coin{position:absolute;width:27px;height:27px;display:grid;place-items:center;border-radius:50%;border:3px solid #fff0a8;background:radial-gradient(circle at 30% 30%,#fff6bd,#d9a842);color:#916d2d;font-size:12px;box-shadow:0 3px 6px #526e5a55;animation:bob 3s ease-in-out infinite}
+@keyframes bob{50%{transform:translateY(-5px) rotate(9deg)}}
+.flower{position:absolute;z-index:3;font-size:25px;animation:sway 3.5s ease-in-out infinite;transform-origin:bottom}
+@keyframes sway{50%{transform:rotate(9deg)}}
+.f1{left:4%;bottom:18px}.f2{left:15%;bottom:35px;animation-delay:.7s}.f3{right:4%;bottom:18px;animation-delay:1s}.f4{right:16%;bottom:38px}.f5{left:27%;bottom:5px}.f6{right:29%;bottom:7px}
+.butterfly{position:absolute;z-index:3;top:27%;left:12%;font-size:22px;animation:fly 7s ease-in-out infinite}
+@keyframes fly{50%{transform:translate(32px,-25px) rotate(12deg)}}
+.quote{margin-top:12px;padding:12px;border-radius:12px;background:#f8f1e4;color:#9a806c;font-size:11px;font-weight:700}
+footer{text-align:center;margin-top:22px;color:#8e8173;font-size:11px;line-height:1.8}
+@media(max-width:700px){.layout{grid-template-columns:1fr}.fountain-scene{min-height:390px}.panel{padding:15px}}
+</style>
+</head>
+<body>
+<div class="garden"><div class="sunlight"></div><main class="wrap">
+<header><div class="mark">🕊️ 🌷 🕊️</div><h1>Fairy Fountain Garden</h1><p>A little garden full of dreams and happiness ♡</p><div class="date" id="date"></div></header>
+<section class="stats">
+<div class="stat"><div class="emoji">🌱</div><strong id="todayTotal">0</strong><span>CÔNG VIỆC HÔM NAY</span></div>
+<div class="stat"><div class="emoji">🌸</div><strong id="todayDone">0</strong><span>ĐÃ HOÀN THÀNH</span></div>
+<div class="stat"><div class="emoji">🪙</div><strong id="allCoins">0</strong><span>TỔNG XU TÍCH LŨY</span></div>
+</section>
+<div class="layout">
+<section class="panel"><h2>🌼 Daily To-do</h2><p class="hint">Mỗi việc nhỏ là một bước tiến xinh xắn!</p>
+<form class="entry" id="taskForm"><input id="taskInput" maxlength="100" placeholder="Hôm nay bạn muốn làm gì?"><button aria-label="Thêm công việc">＋</button></form>
+<div class="tasks" id="tasks"></div>
+<div class="progress"><div class="progressline"><span>🌿 Tiến độ hôm nay</span><span id="percent">0%</span></div><div class="track"><div class="bar" id="bar"></div></div></div>
+</section>
+<section class="panel fountain-panel"><h2>⛲ My Magic Fountain</h2><p class="hint">Mỗi thành tựu biến thành một đồng xu vàng ✨</p>
+<div class="fountain-scene"><div class="shrub left"></div><div class="shrub right"></div><div class="coin-total"><strong id="pondCoins">0</strong><span>GOLDEN COINS ✨</span></div>
+<div class="butterfly">🦋</div>
+<img class="fountain-img" src="assets/fountain.jpg" alt="Đài phun nước đá chạm khắc ba tầng">
+<div class="flower f1">🌼</div><div class="flower f2">🌷</div><div class="flower f3">🌺</div><div class="flower f4">🌼</div><div class="flower f5">🌸</div><div class="flower f6">🌷</div>
+<div class="float-coins" id="floatingCoins"></div></div>
+<div class="quote" id="quote">🌷 Every little achievement deserves a golden coin.</div>
+</section></div>
+<footer>Made with love ♡ One day, one step, one golden coin at a time.</footer>
+</main></div>
+<script>
+const STORE='fairyFountainGarden_v1';
+const todayKey=()=>{const d=new Date();return [d.getFullYear(),String(d.getMonth()+1).padStart(2,'0'),String(d.getDate()).padStart(2,'0')].join('-')};
+let state;try{state=JSON.parse(localStorage.getItem(STORE))}catch(e){}
+if(!state||typeof state!=='object')state={coins:0,days:{}};
+if(!Number.isFinite(state.coins))state.coins=0;
+const key=todayKey();if(!Array.isArray(state.days[key]))state.days[key]=[];
+let tasks=state.days[key];
+const $=id=>document.getElementById(id);
+$('date').textContent='📅 '+new Date().toLocaleDateString('vi-VN',{weekday:'long',day:'numeric',month:'long',year:'numeric'});
+function save(){state.days[key]=tasks;localStorage.setItem(STORE,JSON.stringify(state))}
+function tossCoin(){const el=document.createElement('div');el.className='coin';el.textContent='✦';el.style.left=(22+Math.random()*56)+'%';el.style.top=(65+Math.random()*20)+'%';$('floatingCoins').append(el);setTimeout(()=>el.remove(),5000)}
+function render(){
+ const list=$('tasks');list.replaceChildren();
+ if(!tasks.length){const e=document.createElement('div');e.className='empty';e.textContent='🌷 Hãy thêm công việc đầu tiên nhé!';list.append(e)}
+ tasks.forEach(t=>{const row=document.createElement('div');row.className='task'+(t.done?' done':'');const cb=document.createElement('input');cb.type='checkbox';cb.checked=!!t.done;cb.addEventListener('change',()=>{t.done=cb.checked;if(t.done&&!t.awarded){t.awarded=true;state.coins++;tossCoin();const q=['🌷 Bạn đã làm rất tốt hôm nay!','🦋 Một đồng xu cho sự cố gắng của bạn!','🌸 Khu vườn ngày càng rực rỡ!','💛 Hãy tự hào về bản thân nhé!'];$('quote').textContent=q[Math.floor(Math.random()*q.length)]}save();render()});const name=document.createElement('span');name.textContent=t.name;const del=document.createElement('button');del.textContent='×';del.setAttribute('aria-label','Xóa công việc');del.addEventListener('click',()=>{tasks=tasks.filter(x=>x.id!==t.id);save();render()});row.append(cb,name,del);list.append(row)});
+ const done=tasks.filter(t=>t.done).length,p=tasks.length?Math.round(done/tasks.length*100):0;
+ $('todayTotal').textContent=tasks.length;$('todayDone').textContent=done;$('allCoins').textContent=state.coins;$('pondCoins').textContent=state.coins;$('percent').textContent=p+'%';$('bar').style.width=p+'%';
+ const box=$('floatingCoins');box.replaceChildren();for(let i=0;i<Math.min(state.coins,12);i++){const c=document.createElement('div');c.className='coin';c.textContent='✦';c.style.left=(18+Math.random()*64)+'%';c.style.top=(67+Math.random()*18)+'%';c.style.animationDelay=(Math.random()*2)+'s';box.append(c)}
+}
+$('taskForm').addEventListener('submit',e=>{e.preventDefault();const input=$('taskInput'),name=input.value.trim();if(!name)return;tasks.push({id:crypto.randomUUID?crypto.randomUUID():String(Date.now()+Math.random()),name,done:false,awarded:false});input.value='';save();render()});
+save();render();
+</script>
+</body></html>
